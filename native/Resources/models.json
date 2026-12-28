@@ -1,0 +1,207 @@
+{
+ "version": 1,
+ "default": "auto",
+ "lid": {
+  "en": "en-ru-uk",
+  "ru": "en-ru-uk",
+  "uk": "en-ru-uk",
+  "es": "en-es-it-pt",
+  "it": "en-es-it-pt",
+  "pt": "en-es-it-pt",
+  "fr": "fr-de",
+  "de": "fr-de",
+  "zh": "zh",
+  "ar": "ar",
+  "tr": "tr-az",
+  "az": "tr-az",
+  "fa": "fa"
+ },
+ "models": [
+  {
+   "id": "en-ru-uk",
+   "file": "en-ru-uk.tzf",
+   "name": "English · Russian · Ukrainian",
+   "size": 33.4,
+   "langs": [
+    {
+     "code": "en",
+     "label": "English",
+     "native": "English"
+    },
+    {
+     "code": "ru",
+     "label": "Russian",
+     "native": "Русский"
+    },
+    {
+     "code": "uk",
+     "label": "Ukrainian",
+     "native": "Українська"
+    }
+   ]
+  },
+  {
+   "id": "en-es-it-pt",
+   "file": "en-es-it-pt.tzf",
+   "name": "Spanish · Italian · Portuguese",
+   "size": 32.2,
+   "langs": [
+    {
+     "code": "en",
+     "label": "English",
+     "native": "English"
+    },
+    {
+     "code": "es",
+     "label": "Spanish",
+     "native": "Español"
+    },
+    {
+     "code": "it",
+     "label": "Italian",
+     "native": "Italiano"
+    },
+    {
+     "code": "pt",
+     "label": "Portuguese",
+     "native": "Português"
+    }
+   ]
+  },
+  {
+   "id": "fr-de",
+   "file": "fr-de.tzf",
+   "name": "French · German",
+   "size": 32.3,
+   "langs": [
+    {
+     "code": "fr",
+     "label": "French",
+     "native": "Français"
+    },
+    {
+     "code": "de",
+     "label": "German",
+     "native": "Deutsch"
+    }
+   ]
+  },
+  {
+   "id": "zh",
+   "file": "zh.tzf",
+   "name": "Chinese",
+   "size": 37.2,
+   "langs": [
+    {
+     "code": "zh-Hans",
+     "label": "Chinese (Simplified)",
+     "native": "简体中文"
+    },
+    {
+     "code": "zh-Hant",
+     "label": "Chinese (Traditional)",
+     "native": "繁體中文"
+    }
+   ]
+  },
+  {
+   "id": "ar",
+   "file": "ar.tzf",
+   "name": "Arabic",
+   "size": 31.3,
+   "langs": [
+    {
+     "code": "ar",
+     "label": "Arabic",
+     "native": "العربية"
+    },
+    {
+     "code": "ar-EG",
+     "label": "Arabic (Egyptian)",
+     "native": "مصرى"
+    },
+    {
+     "code": "ar-Levantine",
+     "label": "Arabic (Levantine)",
+     "native": "شامي"
+    },
+    {
+     "code": "ar-Gulf",
+     "label": "Arabic (Gulf)",
+     "native": "خليجي"
+    },
+    {
+     "code": "ar-IQ",
+     "label": "Arabic (Iraqi)",
+     "native": "عراقي"
+    },
+    {
+     "code": "ar-MA",
+     "label": "Arabic (Moroccan)",
+     "native": "مغاربي"
+    },
+    {
+     "code": "ar-DZ",
+     "label": "Arabic (Algerian)",
+     "native": "جزائري"
+    },
+    {
+     "code": "ar-TN",
+     "label": "Arabic (Tunisian)",
+     "native": "تونسي"
+    },
+    {
+     "code": "ar-LY",
+     "label": "Arabic (Libyan)",
+     "native": "ليبي"
+    },
+    {
+     "code": "ar-SD",
+     "label": "Arabic (Sudanese)",
+     "native": "سوداني"
+    },
+    {
+     "code": "ar-YE",
+     "label": "Arabic (Yemeni)",
+     "native": "يمني"
+    },
+    {
+     "code": "ar-MR",
+     "label": "Arabic (Mauritanian)",
+     "native": "موريتاني"
+    }
+   ]
+  },
+  {
+   "id": "tr-az",
+   "file": "tr-az.tzf",
+   "name": "Turkish · Azerbaijani",
+   "size": 31.3,
+   "langs": [
+    {
+     "code": "tr",
+     "label": "Turkish",
+     "native": "Türkçe"
+    },
+    {
+     "code": "az",
+     "label": "Azerbaijani",
+     "native": "Azərbaycan dili"
+    }
+   ]
+  },
+  {
+   "id": "fa",
+   "file": "fa.tzf",
+   "name": "Persian",
+   "size": 35.8,
+   "langs": [
+    {
+     "code": "fa",
+     "label": "Persian",
+     "native": "فارسی"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+39021c5372df3d311c9968583c60331e03ab097b 2026-12-23 disallow passing multiple or none languages to tinyasr, forces to detect via tinylid

@@ -1,0 +1,887 @@
+{
+ "version": 1,
+ "default": "auto",
+ "lid": {
+  "en": "en-ru-uk",
+  "ru": "en-ru-uk",
+  "uk": "en-ru-uk",
+  "es": "en-es-it-pt",
+  "it": "en-es-it-pt",
+  "pt": "en-es-it-pt",
+  "fr": "fr-de",
+  "de": "fr-de",
+  "zh": "zh",
+  "ja": "ja",
+  "ko": "ko",
+  "ar": "ar",
+  "hi": "hi-mr-ur",
+  "mr": "hi-mr-ur",
+  "ur": "hi-mr-ur",
+  "id": "id-ms",
+  "ms": "id-ms",
+  "tr": "tr-az",
+  "az": "tr-az",
+  "pl": "pl-cs-sk",
+  "cs": "pl-cs-sk",
+  "sk": "pl-cs-sk",
+  "nl": "nl-sv-no-da-is-af",
+  "sv": "nl-sv-no-da-is-af",
+  "no": "nl-sv-no-da-is-af",
+  "nn": "nl-sv-no-da-is-af",
+  "da": "nl-sv-no-da-is-af",
+  "is": "nl-sv-no-da-is-af",
+  "af": "nl-sv-no-da-is-af",
+  "bg": "bg-sr-hr-bs-sl-mk",
+  "sr": "bg-sr-hr-bs-sl-mk",
+  "hr": "bg-sr-hr-bs-sl-mk",
+  "bs": "bg-sr-hr-bs-sl-mk",
+  "sl": "bg-sr-hr-bs-sl-mk",
+  "mk": "bg-sr-hr-bs-sl-mk",
+  "vi": "vi",
+  "th": "th-lo",
+  "lo": "th-lo",
+  "he": "he",
+  "fa": "fa",
+  "uz": "uz",
+  "el": "el",
+  "hu": "hu-fi-et",
+  "fi": "hu-fi-et",
+  "et": "hu-fi-et",
+  "ro": "ro-sq",
+  "sq": "ro-sq",
+  "ka": "ka-hy",
+  "hy": "ka-hy",
+  "yue": "yue",
+  "kk": "kk-ky",
+  "ky": "kk-ky",
+  "lt": "lt-lv",
+  "lv": "lt-lv",
+  "ku-Kurmanji": "ku",
+  "ku-Sorani": "ku",
+  "tt": "tt-ba",
+  "ba": "tt-ba",
+  "mn": "mn",
+  "tg": "tg",
+  "tk": "tk",
+  "am": "am",
+  "be": "be",
+  "bn": "bn",
+  "gu": "gu-bn-pa-si-or-as",
+  "pa": "gu-bn-pa-si-or-as",
+  "si": "gu-bn-pa-si-or-as",
+  "or": "gu-bn-pa-si-or-as",
+  "as": "gu-bn-pa-si-or-as",
+  "ta": "ta-te-kn-ml",
+  "te": "ta-te-kn-ml",
+  "kn": "ta-te-kn-ml",
+  "ml": "ta-te-kn-ml",
+  "km": "en-km",
+  "my": "my"
+ },
+ "models": [
+  {
+   "id": "en-ru-uk",
+   "file": "en-ru-uk.tzf",
+   "name": "English · Russian · Ukrainian",
+   "size": 33.4,
+   "langs": [
+    {
+     "code": "en",
+     "label": "English",
+     "native": "English"
+    },
+    {
+     "code": "ru",
+     "label": "Russian",
+     "native": "Русский"
+    },
+    {
+     "code": "uk",
+     "label": "Ukrainian",
+     "native": "Українська"
+    }
+   ]
+  },
+  {
+   "id": "en-es-it-pt",
+   "file": "en-es-it-pt.tzf",
+   "name": "Spanish · Italian · Portuguese",
+   "size": 32.2,
+   "langs": [
+    {
+     "code": "en",
+     "label": "English",
+     "native": "English"
+    },
+    {
+     "code": "es",
+     "label": "Spanish",
+     "native": "Español"
+    },
+    {
+     "code": "it",
+     "label": "Italian",
+     "native": "Italiano"
+    },
+    {
+     "code": "pt",
+     "label": "Portuguese",
+     "native": "Português"
+    }
+   ]
+  },
+  {
+   "id": "fr-de",
+   "file": "fr-de.tzf",
+   "name": "French · German",
+   "size": 32.3,
+   "langs": [
+    {
+     "code": "fr",
+     "label": "French",
+     "native": "Français"
+    },
+    {
+     "code": "de",
+     "label": "German",
+     "native": "Deutsch"
+    }
+   ]
+  },
+  {
+   "id": "zh",
+   "file": "zh.tzf",
+   "name": "Chinese",
+   "size": 37.2,
+   "langs": [
+    {
+     "code": "zh-Hans",
+     "label": "Chinese (Simplified)",
+     "native": "简体中文"
+    },
+    {
+     "code": "zh-Hant",
+     "label": "Chinese (Traditional)",
+     "native": "繁體中文"
+    }
+   ]
+  },
+  {
+   "id": "ja",
+   "file": "ja.tzf",
+   "name": "Japanese",
+   "size": 38.8,
+   "langs": [
+    {
+     "code": "ja",
+     "label": "Japanese",
+     "native": "日本語"
+    },
+    {
+     "code": "ja-Hira",
+     "label": "Japanese (Hiragana)",
+     "native": "日本語"
+    },
+    {
+     "code": "ja-Kana",
+     "label": "Japanese (Katakana)",
+     "native": "日本語"
+    }
+   ]
+  },
+  {
+   "id": "ko",
+   "file": "ko.tzf",
+   "name": "Korean",
+   "size": 37.8,
+   "langs": [
+    {
+     "code": "ko",
+     "label": "Korean",
+     "native": "한국어"
+    }
+   ]
+  },
+  {
+   "id": "ar",
+   "file": "ar.tzf",
+   "name": "Arabic",
+   "size": 31.3,
+   "langs": [
+    {
+     "code": "ar",
+     "label": "Arabic",
+     "native": "العربية"
+    },
+    {
+     "code": "ar-EG",
+     "label": "Arabic (Egyptian)",
+     "native": "مصرى"
+    },
+    {
+     "code": "ar-Levantine",
+     "label": "Arabic (Levantine)",
+     "native": "شامي"
+    },
+    {
+     "code": "ar-Gulf",
+     "label": "Arabic (Gulf)",
+     "native": "خليجي"
+    },
+    {
+     "code": "ar-IQ",
+     "label": "Arabic (Iraqi)",
+     "native": "عراقي"
+    },
+    {
+     "code": "ar-MA",
+     "label": "Arabic (Moroccan)",
+     "native": "مغاربي"
+    },
+    {
+     "code": "ar-DZ",
+     "label": "Arabic (Algerian)",
+     "native": "جزائري"
+    },
+    {
+     "code": "ar-TN",
+     "label": "Arabic (Tunisian)",
+     "native": "تونسي"
+    },
+    {
+     "code": "ar-LY",
+     "label": "Arabic (Libyan)",
+     "native": "ليبي"
+    },
+    {
+     "code": "ar-SD",
+     "label": "Arabic (Sudanese)",
+     "native": "سوداني"
+    },
+    {
+     "code": "ar-YE",
+     "label": "Arabic (Yemeni)",
+     "native": "يمني"
+    },
+    {
+     "code": "ar-MR",
+     "label": "Arabic (Mauritanian)",
+     "native": "موريتاني"
+    }
+   ]
+  },
+  {
+   "id": "hi-mr-ur",
+   "file": "hi-mr-ur.tzf",
+   "name": "Hindi · Marathi · Urdu",
+   "size": 31.8,
+   "langs": [
+    {
+     "code": "hi",
+     "label": "Hindi",
+     "native": "हिन्दी"
+    },
+    {
+     "code": "hi-Deva",
+     "label": "Hindi (Devanagari)",
+     "native": "हिन्दी"
+    },
+    {
+     "code": "mr",
+     "label": "Marathi",
+     "native": "मराठी"
+    },
+    {
+     "code": "mr-Deva",
+     "label": "Marathi (Devanagari)",
+     "native": "मराठी"
+    },
+    {
+     "code": "ur",
+     "label": "Urdu",
+     "native": "اردو"
+    }
+   ]
+  },
+  {
+   "id": "id-ms",
+   "file": "id-ms.tzf",
+   "name": "Indonesian · Malay",
+   "size": 31.3,
+   "langs": [
+    {
+     "code": "id",
+     "label": "Indonesian",
+     "native": "Bahasa Indonesia"
+    },
+    {
+     "code": "ms",
+     "label": "Malay",
+     "native": "Bahasa Melayu"
+    }
+   ]
+  },
+  {
+   "id": "tr-az",
+   "file": "tr-az.tzf",
+   "name": "Turkish · Azerbaijani",
+   "size": 31.3,
+   "langs": [
+    {
+     "code": "tr",
+     "label": "Turkish",
+     "native": "Türkçe"
+    },
+    {
+     "code": "az",
+     "label": "Azerbaijani",
+     "native": "Azərbaycan dili"
+    }
+   ]
+  },
+  {
+   "id": "pl-cs-sk",
+   "file": "pl-cs-sk.tzf",
+   "name": "Polish · Czech · Slovak",
+   "size": 31.8,
+   "langs": [
+    {
+     "code": "pl",
+     "label": "Polish",
+     "native": "Polski"
+    },
+    {
+     "code": "cs",
+     "label": "Czech",
+     "native": "Čeština"
+    },
+    {
+     "code": "sk",
+     "label": "Slovak",
+     "native": "Slovenčina"
+    }
+   ]
+  },
+  {
+   "id": "nl-sv-no-da-is-af",
+   "file": "nl-sv-no-da-is-af.tzf",
+   "name": "Nordic & Germanic",
+   "size": 38.3,
+   "langs": [
+    {
+     "code": "nl",
+     "label": "Dutch",
+     "native": "Nederlands"
+    },
+    {
+     "code": "sv",
+     "label": "Swedish",
+     "native": "Svenska"
+    },
+    {
+     "code": "no-Bokmål",
+     "label": "Norwegian (Bokmål)",
+     "native": "Norsk bokmål"
+    },
+    {
+     "code": "no-Nynorsk",
+     "label": "Norwegian (Nynorsk)",
+     "native": "Norsk nynorsk"
+    },
+    {
+     "code": "da",
+     "label": "Danish",
+     "native": "Dansk"
+    },
+    {
+     "code": "is",
+     "label": "Icelandic",
+     "native": "Íslenska"
+    },
+    {
+     "code": "af",
+     "label": "Afrikaans",
+     "native": "Afrikaans"
+    }
+   ]
+  },
+  {
+   "id": "bg-sr-hr-bs-sl-mk",
+   "file": "bg-sr-hr-bs-sl-mk.tzf",
+   "name": "South Slavic",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "bg",
+     "label": "Bulgarian",
+     "native": "Български"
+    },
+    {
+     "code": "sr",
+     "label": "Serbian",
+     "native": "Српски"
+    },
+    {
+     "code": "sr_latn",
+     "label": "Serbian (Latin)",
+     "native": "Srpski"
+    },
+    {
+     "code": "hr",
+     "label": "Croatian",
+     "native": "Hrvatski"
+    },
+    {
+     "code": "bs",
+     "label": "Bosnian",
+     "native": "Bosanski"
+    },
+    {
+     "code": "sl",
+     "label": "Slovenian",
+     "native": "Slovenščina"
+    },
+    {
+     "code": "mk",
+     "label": "Macedonian",
+     "native": "Македонски"
+    }
+   ]
+  },
+  {
+   "id": "vi",
+   "file": "vi.tzf",
+   "name": "Vietnamese",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "vi",
+     "label": "Vietnamese",
+     "native": "Tiếng Việt"
+    }
+   ]
+  },
+  {
+   "id": "th-lo",
+   "file": "th-lo.tzf",
+   "name": "Thai · Lao",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "th",
+     "label": "Thai",
+     "native": "ไทย"
+    },
+    {
+     "code": "lo",
+     "label": "Lao",
+     "native": "ລາວ"
+    }
+   ]
+  },
+  {
+   "id": "he",
+   "file": "he.tzf",
+   "name": "Hebrew",
+   "size": 37.8,
+   "langs": [
+    {
+     "code": "he",
+     "label": "Hebrew",
+     "native": "עברית"
+    }
+   ]
+  },
+  {
+   "id": "fa",
+   "file": "fa.tzf",
+   "name": "Persian",
+   "size": 35.8,
+   "langs": [
+    {
+     "code": "fa",
+     "label": "Persian",
+     "native": "فارسی"
+    }
+   ]
+  },
+  {
+   "id": "en-fa",
+   "file": "en-fa.tzf",
+   "name": "English · Persian",
+   "size": 30.1,
+   "langs": [
+    {
+     "code": "en",
+     "label": "English",
+     "native": "English"
+    },
+    {
+     "code": "fa",
+     "label": "Persian",
+     "native": "فارسی"
+    }
+   ]
+  },
+  {
+   "id": "uz",
+   "file": "uz.tzf",
+   "name": "Uzbek",
+   "size": 34.2,
+   "langs": [
+    {
+     "code": "en",
+     "label": "English",
+     "native": "English"
+    },
+    {
+     "code": "uz-Latn",
+     "label": "Uzbek (Latin)",
+     "native": "Oʻzbekcha"
+    },
+    {
+     "code": "uz-Latin-Russian",
+     "label": "Uzbek (Latin + Russian)",
+     "native": "Oʻzbekcha"
+    },
+    {
+     "code": "uz-Cyrl",
+     "label": "Uzbek (Cyrillic)",
+     "native": "Ўзбекча"
+    }
+   ]
+  },
+  {
+   "id": "el",
+   "file": "el.tzf",
+   "name": "Greek",
+   "size": 35.8,
+   "langs": [
+    {
+     "code": "el",
+     "label": "Greek",
+     "native": "Ελληνικά"
+    }
+   ]
+  },
+  {
+   "id": "hu-fi-et",
+   "file": "hu-fi-et.tzf",
+   "name": "Hungarian · Finnish · Estonian",
+   "size": 37.8,
+   "langs": [
+    {
+     "code": "hu",
+     "label": "Hungarian",
+     "native": "Magyar"
+    },
+    {
+     "code": "fi",
+     "label": "Finnish",
+     "native": "Suomi"
+    },
+    {
+     "code": "et",
+     "label": "Estonian",
+     "native": "Eesti"
+    }
+   ]
+  },
+  {
+   "id": "ro-sq",
+   "file": "ro-sq.tzf",
+   "name": "Romanian · Albanian",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "ro",
+     "label": "Romanian",
+     "native": "Română"
+    },
+    {
+     "code": "sq",
+     "label": "Albanian",
+     "native": "Shqip"
+    }
+   ]
+  },
+  {
+   "id": "ka-hy",
+   "file": "ka-hy.tzf",
+   "name": "Georgian · Armenian",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "ka",
+     "label": "Georgian",
+     "native": "ქართული"
+    },
+    {
+     "code": "hy",
+     "label": "Armenian",
+     "native": "Հայերեն"
+    }
+   ]
+  },
+  {
+   "id": "yue",
+   "file": "yue.tzf",
+   "name": "Cantonese",
+   "size": 39.7,
+   "langs": [
+    {
+     "code": "yue",
+     "label": "Cantonese",
+     "native": "廣東話"
+    }
+   ]
+  },
+  {
+   "id": "kk-ky",
+   "file": "kk-ky.tzf",
+   "name": "Kazakh · Kyrgyz",
+   "size": 37.8,
+   "langs": [
+    {
+     "code": "kk",
+     "label": "Kazakh",
+     "native": "Қазақша"
+    },
+    {
+     "code": "ky",
+     "label": "Kyrgyz",
+     "native": "Кыргызча"
+    }
+   ]
+  },
+  {
+   "id": "lt-lv",
+   "file": "lt-lv.tzf",
+   "name": "Lithuanian · Latvian",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "lt",
+     "label": "Lithuanian",
+     "native": "Lietuvių"
+    },
+    {
+     "code": "lv",
+     "label": "Latvian",
+     "native": "Latviešu"
+    }
+   ]
+  },
+  {
+   "id": "ku",
+   "file": "ku.tzf",
+   "name": "Kurdish",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "ku-Kurmanji",
+     "label": "Kurdish (Kurmanji)",
+     "native": "Kurmancî"
+    },
+    {
+     "code": "ku-Sorani",
+     "label": "Kurdish (Sorani)",
+     "native": "کوردیی ناوەندی"
+    }
+   ]
+  },
+  {
+   "id": "tt-ba",
+   "file": "tt-ba.tzf",
+   "name": "Tatar · Bashkir",
+   "size": 37.8,
+   "langs": [
+    {
+     "code": "tt",
+     "label": "Tatar",
+     "native": "Татарча"
+    },
+    {
+     "code": "ba",
+     "label": "Bashkir",
+     "native": "Башҡортса"
+    }
+   ]
+  },
+  {
+   "id": "mn",
+   "file": "mn.tzf",
+   "name": "Mongolian",
+   "size": 36.7,
+   "langs": [
+    {
+     "code": "mn",
+     "label": "Mongolian",
+     "native": "Монгол"
+    }
+   ]
+  },
+  {
+   "id": "tg",
+   "file": "tg.tzf",
+   "name": "Tajik",
+   "size": 36.7,
+   "langs": [
+    {
+     "code": "tg",
+     "label": "Tajik",
+     "native": "Тоҷикӣ"
+    }
+   ]
+  },
+  {
+   "id": "tk",
+   "file": "tk.tzf",
+   "name": "Turkmen",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "tk",
+     "label": "Turkmen",
+     "native": "Türkmençe"
+    }
+   ]
+  },
+  {
+   "id": "am",
+   "file": "am.tzf",
+   "name": "Amharic",
+   "size": 36.7,
+   "langs": [
+    {
+     "code": "am",
+     "label": "Amharic",
+     "native": "አማርኛ"
+    }
+   ]
+  },
+  {
+   "id": "be",
+   "file": "be.tzf",
+   "name": "Belarusian",
+   "size": 36.8,
+   "langs": [
+    {
+     "code": "be",
+     "label": "Belarusian",
+     "native": "Беларуская"
+    }
+   ]
+  },
+  {
+   "id": "bn",
+   "file": "bn.tzf",
+   "name": "Bengali",
+   "size": 35.8,
+   "langs": [
+    {
+     "code": "bn",
+     "label": "Bengali",
+     "native": "বাংলা"
+    }
+   ]
+  },
+  {
+   "id": "gu-bn-pa-si-or-as",
+   "file": "gu-bn-pa-si-or-as.tzf",
+   "name": "Gujarati · Punjabi · Sinhala · Odia · Assamese",
+   "size": 38.3,
+   "langs": [
+    {
+     "code": "gu",
+     "label": "Gujarati",
+     "native": "ગુજરાતી"
+    },
+    {
+     "code": "bn",
+     "label": "Bengali",
+     "native": "বাংলা"
+    },
+    {
+     "code": "pa",
+     "label": "Punjabi",
+     "native": "ਪੰਜਾਬੀ"
+    },
+    {
+     "code": "si",
+     "label": "Sinhala",
+     "native": "සිංහල"
+    },
+    {
+     "code": "or",
+     "label": "Odia",
+     "native": "ଓଡ଼ିଆ"
+    },
+    {
+     "code": "as",
+     "label": "Assamese",
+     "native": "অসমীয়া"
+    }
+   ]
+  },
+  {
+   "id": "ta-te-kn-ml",
+   "file": "ta-te-kn-ml.tzf",
+   "name": "Tamil · Telugu · Kannada · Malayalam",
+   "size": 38.7,
+   "langs": [
+    {
+     "code": "ta",
+     "label": "Tamil",
+     "native": "தமிழ்"
+    },
+    {
+     "code": "te",
+     "label": "Telugu",
+     "native": "తెలుగు"
+    },
+    {
+     "code": "kn",
+     "label": "Kannada",
+     "native": "ಕನ್ನಡ"
+    },
+    {
+     "code": "ml",
+     "label": "Malayalam",
+     "native": "മലയാളം"
+    }
+   ]
+  },
+  {
+   "id": "en-km",
+   "file": "en-km.tzf",
+   "name": "English · Khmer",
+   "size": 30.1,
+   "langs": [
+    {
+     "code": "en",
+     "label": "English",
+     "native": "English"
+    },
+    {
+     "code": "km",
+     "label": "Khmer",
+     "native": "ខ្មែរ"
+    }
+   ]
+  },
+  {
+   "id": "my",
+   "file": "my.tzf",
+   "name": "Burmese",
+   "size": 35.8,
+   "langs": [
+    {
+     "code": "my",
+     "label": "Burmese",
+     "native": "မြန်မာ"
+    }
+   ]
+  }
+ ]
+}

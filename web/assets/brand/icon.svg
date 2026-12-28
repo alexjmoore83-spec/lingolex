@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="70" x2="910" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#251252"/>
+      <stop offset="0.48" stop-color="#170E33"/>
+      <stop offset="1" stop-color="#071229"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(250 180) rotate(42) scale(560 510)">
+      <stop offset="0" stop-color="#FF5F6D" stop-opacity=".62"/>
+      <stop offset=".55" stop-color="#FF5F6D" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#FF5F6D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(840 800) rotate(-138) scale(620 560)">
+      <stop offset="0" stop-color="#26D8F4" stop-opacity=".55"/>
+      <stop offset=".58" stop-color="#7057FF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#7057FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(780 160) rotate(136) scale(360 350)">
+      <stop offset="0" stop-color="#FFC14D" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#FFC14D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="270" y1="230" x2="730" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF7769"/>
+      <stop offset=".22" stop-color="#FF4FA3"/>
+      <stop offset=".46" stop-color="#B65CFF"/>
+      <stop offset=".68" stop-color="#4E8DFF"/>
+      <stop offset=".86" stop-color="#22D7EE"/>
+      <stop offset="1" stop-color="#4CF0B2"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="250" y1="250" x2="760" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE5D9"/>
+      <stop offset=".3" stop-color="#FFC7EE"/>
+      <stop offset=".6" stop-color="#B8CCFF"/>
+      <stop offset="1" stop-color="#BCFFF0"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="450" y1="150" x2="830" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB84D"/>
+      <stop offset=".38" stop-color="#FF5E9A"/>
+      <stop offset=".72" stop-color="#A86BFF"/>
+      <stop offset="1" stop-color="#45D9FF"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="520" y1="230" x2="790" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD56B"/>
+      <stop offset=".45" stop-color="#5FE5E0"/>
+      <stop offset="1" stop-color="#6FA7FF"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="blur6" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#050211" flood-opacity=".55"/>
+    </filter>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="1024" height="1024" rx="232"/>
+    </clipPath>
+    <pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="3" fill="#fff" fill-opacity=".13"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#glowA)"/>
+    <rect width="1024" height="1024" fill="url(#glowB)"/>
+    <rect width="1024" height="1024" fill="url(#glowC)"/>
+    <rect x="580" y="48" width="400" height="400" fill="url(#dots)" opacity=".7"/>
+    <rect x="44" y="640" width="350" height="350" fill="url(#dots)" opacity=".55"/>
+
+    <!-- soft colour reflections behind the mark -->
+    <path d="M330 250 V640 Q330 716 406 716 H726" fill="none" stroke="url(#ribbon)" stroke-width="160" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#soft)"/>
+
+    <!-- speaking waves -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M465 184 C626 200 760 318 782 474" stroke="url(#wave)" stroke-width="72" opacity=".28" filter="url(#blur6)"/>
+      <path d="M465 184 C626 200 760 318 782 474" stroke="url(#wave)" stroke-width="58"/>
+      <path d="M553 174 C704 216 810 332 842 488" stroke="url(#wave2)" stroke-width="38" opacity=".9"/>
+      <path d="M455 210 C590 232 696 330 712 466" stroke="url(#rim)" stroke-width="18" opacity=".55"/>
+    </g>
+    <circle cx="480" cy="177" r="35" fill="#FFB548"/>
+    <circle cx="468" cy="164" r="12" fill="#FFF2CC" opacity=".85" filter="url(#blur6)"/>
+
+    <!-- L ribbon: shadow, body, edges -->
+    <g filter="url(#shadow)">
+      <path d="M322 246 V640 Q322 718 400 718 H700" fill="none" stroke="url(#ribbon)" stroke-width="116" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M322 246 V640 Q322 718 400 718 H700" fill="none" stroke="url(#rim)" stroke-width="116" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/>
+    <path d="M322 246 V640 Q322 718 400 718 H700" fill="none" stroke="url(#ribbon)" stroke-width="102" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M304 286 V610 Q304 692 380 692" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".42" filter="url(#blur6)"/>
+    <path d="M470 706 H680" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".35" filter="url(#blur6)"/>
+    <circle cx="322" cy="246" r="51" fill="#FF6A73"/>
+    <circle cx="309" cy="232" r="18" fill="#FFE1D6" opacity=".7"/>
+
+    <!-- inner border -->
+    <rect x="5" y="5" width="1014" height="1014" rx="227" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10"/>
+    <path d="M58 310 C70 134 170 58 334 52" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

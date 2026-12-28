@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lingolex — Speak freely. Every language, understood.</title>
+  <meta name="description" content="Lingolex turns your voice into beautifully written text in 75+ languages. Automatic language detection, live transcripts, and one-click export — all on your device, powered by tinyasr.">
+  <meta name="theme-color" content="#F4EFE4">
+  <meta property="og:title" content="Lingolex — Speak freely. Every language, understood.">
+  <meta property="og:description" content="On-device multilingual voice transcription with automatic language detection. Private by design.">
+  <meta property="og:image" content="assets/brand/icon-512.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#transcriptPanel">Skip to transcript</a>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v6a3.5 3.5 0 0 0 3.5 3.5Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.8 8.2M12 4l4.2 4.2"/><path d="M4.5 14.5v3A2.5 2.5 0 0 0 7 20h10a2.5 2.5 0 0 0 2.5-2.5v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.2-4.2M12 15l-4.2-4.2"/><path d="M4.5 17.5V18A2 2 0 0 0 6.5 20h11a2 2 0 0 0 2-2v-.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.4L19 7.2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7M6.7 7l.8 11.1a2 2 0 0 0 2 1.9h5a2 2 0 0 0 2-1.9L17.3 7M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9.5 5 5 5-5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.5 4.7 2.8 7 7.5 7.5-4.7.5-7 2.8-7.5 7.5-.5-4.7-2.8-7-7.5-7.5 4.7-.5 7-2.8 7.5-7.5Z"/><path d="M18.7 16.2c.2 1.7 1 2.5 2.7 2.7-1.7.2-2.5 1-2.7 2.7-.2-1.7-1-2.5-2.7-2.7 1.7-.2 2.5-1 2.7-2.7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6.2v5.3c0 4.2 2.8 7.6 7 9 4.2-1.4 7-4.8 7-9V6.2L12 3.5Z"/><path d="m9.2 12 2 2 3.8-4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8.1 8.1 0 1 0 9.7 9.7Z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 8.5"/><path d="M4.5 4.5v4h4M12 8v4.3l2.8 1.7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2.8a9.3 9.3 0 0 0-2.9 18.1c.5.1.6-.2.6-.4v-1.5c-2.6.6-3.1-1.2-3.1-1.2-.4-1.1-1-1.4-1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.2-1-4.2-4.6 0-1 .4-1.9 1-2.5-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.2 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.5 1 2.5 0 3.6-2.1 4.3-4.2 4.6.3.3.6.8.6 1.7v2.5c0 .2.2.5.7.4A9.3 9.3 0 0 0 12 2.8Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.7 12h16.6M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5s1.2-6.2 3.5-8.5Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5.5" width="3.5" height="13" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.8l4.2 4.2V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"/><path d="M13.5 3.5V8h4.3M8.8 12.5h6.4M8.8 16h4.5"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.7 18.5l-4.2 1Z"/><path d="M13.8 7l3.2 3.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10v4"/></symbol>
+  </svg>
+
+  <div class="scene" aria-hidden="true">
+    <div class="bg-base"></div>
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="blob blob-d"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Lingolex home">
+        <img src="assets/brand/icon-96.png" alt="" class="brand-mark" width="44" height="44">
+        <span class="brand-word">Lingo<span>lex</span></span>
+        <span class="brand-tag">BETA</span>
+      </a>
+      <p class="top-tagline">Every voice, <em>understood.</em></p>
+      <nav class="top-actions" aria-label="App controls">
+        <span class="chip chip-private" title="Audio and text never leave this device">
+          <svg class="ic"><use href="#i-shield"/></svg><span>On-device</span>
+        </span>
+        <button class="icon-btn" id="historyBtn" type="button" aria-label="Open transcript history" title="History">
+          <svg class="ic"><use href="#i-history"/></svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch theme">
+          <svg class="ic icon-sun"><use href="#i-sun"/></svg>
+          <svg class="ic icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/alexjmoore83-spec/lingolex" target="_blank" rel="noopener" aria-label="Lingolex on GitHub" title="Source on GitHub">
+          <svg class="ic"><use href="#i-github"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main class="studio">
+      <!-- ─────────────── Voice stage ─────────────── -->
+      <section class="panel control-panel" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Multilingual voice studio</p>
+          <h1 id="heroTitle">Speak freely.<br><em>We’ll follow.</em></h1>
+          <p class="lede">Live transcription in 75+ languages, detected while you speak. No accounts, no uploads, no trace left behind.</p>
+        </div>
+
+        <div class="orb-stage" id="orbStage">
+          <canvas id="orbCanvas" class="orb-canvas" aria-hidden="true"></canvas>
+          <div class="orbit orbit-1" aria-hidden="true"></div>
+          <div class="orbit orbit-2" aria-hidden="true"></div>
+          <div class="glyph-ring" aria-hidden="true">
+            <span class="glyph g1">A</span><span class="glyph g2">あ</span><span class="glyph g3">ض</span><span class="glyph g4">ж</span>
+            <span class="glyph g5">ñ</span><span class="glyph g6">한</span><span class="glyph g7">ह</span><span class="glyph g8">Ω</span>
+          </div>
+          <div class="orb-wrap">
+            <div class="orb-halo"></div>
+            <button class="orb" id="orbBtn" type="button" aria-label="Start recording" title="Start recording (Space)">
+              <span class="orb-ring"></span>
+              <span class="orb-glass"></span>
+              <span class="orb-face">
+                <svg class="ic orb-ic-mic"><use href="#i-mic"/></svg>
+                <svg class="ic orb-ic-stop"><use href="#i-stop"/></svg>
+                <span class="orb-loader" aria-hidden="true"></span>
+              </span>
+            </button>
+          </div>
+          <div class="orb-readout" aria-live="polite">
+            <span class="rec-dot" id="recDot"></span>
+            <span id="orbStatus">Waking up the engine</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="btn btn-primary btn-record" id="recordBtn" type="button" disabled>
+            <span class="btn-record-ic"><svg class="ic ic-mic"><use href="#i-mic"/></svg><svg class="ic ic-stop"><use href="#i-stop"/></svg></span>
+            <span class="btn-record-text">Start recording</span>
+            <kbd>Space</kbd>
+          </button>
+          <button class="btn btn-ghost" id="uploadBtn" type="button" disabled>
+            <svg class="ic"><use href="#i-upload"/></svg><span>Upload audio</span>
+          </button>
+          <input type="file" id="fileInput" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.webm,.flac,.mp4,.mov" hidden>
+        </div>
+
+        <div class="control-divider"></div>
+
+        <div class="lang-card" id="langCard">
+          <div class="lang-card-head">
+            <span class="field-label">Language</span>
+            <span class="lang-status" id="langStatus">Auto-detect</span>
+          </div>
+          <button class="lang-select" id="langBtn" type="button" aria-haspopup="dialog" disabled>
+            <span class="lang-emblem" id="langEmblem"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+            <span class="lang-select-copy">
+              <strong id="langTitle">Auto-detect</strong>
+              <small id="langSub">I’ll work out what you’re speaking</small>
+            </span>
+            <svg class="ic lang-chevron"><use href="#i-chevron"/></svg>
+          </button>
+          <div class="lid-panel" id="lidPanel" hidden>
+            <div class="lid-panel-head">
+              <span id="lidHead">Listening for clues</span>
+              <span class="lid-speech" id="lidSpeech"></span>
+            </div>
+            <div class="lid-bars" id="lidBars"></div>
+          </div>
+        </div>
+
+        <div class="engine-card" id="engineCard">
+          <div class="engine-top">
+            <span class="engine-light" id="engineLight"></span>
+            <span class="engine-text" id="engineStatus">Loading speech engine…</span>
+            <span class="engine-threads" id="engineThreads"></span>
+          </div>
+          <div class="engine-progress" id="engineProgress" hidden><span id="engineProgressBar"></span></div>
+        </div>
+      </section>
+
+      <!-- ─────────────── Transcript panel ─────────────── -->
+      <section class="panel transcript-panel" id="transcriptPanel" aria-labelledby="transcriptHeading">
+        <header class="transcript-head">
+          <div class="transcript-title-wrap">
+            <p class="eyebrow"><span class="eyebrow-dot alt"></span>Transcript</p>
+            <div class="transcript-meta">
+              <h2 id="transcriptHeading" class="sr-only">Transcript</h2>
+              <span class="meta-pill" id="langBadge"><svg class="ic"><use href="#i-globe"/></svg><span>Waiting for words</span></span>
+              <span class="meta-pill" id="modeBadge"><span class="mode-dot"></span><span>Live</span></span>
+              <span class="meta-time" id="timeMeta">00:00</span>
+            </div>
+          </div>
+          <div class="transcript-actions">
+            <button class="btn btn-soft btn-edit" id="editBtn" type="button" disabled aria-pressed="false" title="Edit transcript">
+              <svg class="ic"><use href="#i-pencil"/></svg><span>Edit</span>
+            </button>
+            <button class="btn btn-soft btn-copy" id="copyBtn" type="button" disabled title="Copy transcript">
+              <svg class="ic ic-copy"><use href="#i-copy"/></svg><svg class="ic ic-copied"><use href="#i-check"/></svg><span>Copy</span>
+            </button>
+            <div class="menu-wrap">
+              <button class="btn btn-dark" id="downloadBtn" type="button" disabled aria-haspopup="menu" aria-expanded="false">
+                <svg class="ic"><use href="#i-download"/></svg><span>Save transcript</span><svg class="ic ic-chev"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="menu" id="downloadMenu" role="menu" hidden>
+                <div class="menu-head">Save to your computer</div>
+                <button type="button" role="menuitem" data-format="txt"><span class="fmt-badge">TXT</span><span><strong>Plain text</strong><small>Just the words, clean and ready</small></span></button>
+                <button type="button" role="menuitem" data-format="md"><span class="fmt-badge">MD</span><span><strong>Markdown</strong><small>Formatted notes with details</small></span></button>
+                <button type="button" role="menuitem" data-format="srt"><span class="fmt-badge">SRT</span><span><strong>Subtitles</strong><small>Timecoded captions for video</small></span></button>
+                <button type="button" role="menuitem" data-format="vtt"><span class="fmt-badge">VTT</span><span><strong>WebVTT</strong><small>Captions for the web</small></span></button>
+                <button type="button" role="menuitem" data-format="json"><span class="fmt-badge">{ }</span><span><strong>JSON + timings</strong><small>Every word with timestamps</small></span></button>
+                <div class="menu-sep" id="audioSaveSep" hidden></div>
+                <button type="button" role="menuitem" id="saveWavBtn" hidden><span class="fmt-badge">WAV</span><span><strong>Recording audio</strong><small>Your microphone take as a WAV</small></span></button>
+              </div>
+            </div>
+            <button class="icon-btn icon-btn-plain" id="clearBtn" type="button" disabled aria-label="Clear transcript" title="Clear transcript">
+              <svg class="ic"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="paper" id="dropzone">
+          <div class="paper-top">
+            <div class="paper-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="paper-crumb" id="paperCrumb">New transcript</div>
+            <div class="paper-wordcount" id="paperWordcount">0 words</div>
+          </div>
+          <div class="transcript-scroll" id="transcriptScroll">
+            <div class="transcript-empty" id="emptyState">
+              <div class="empty-art" aria-hidden="true">
+                <span class="empty-orbit eo1"></span>
+                <span class="empty-orbit eo2"></span>
+                <span class="empty-orbit eo3"></span>
+                <span class="empty-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <h3>Your words will land here.</h3>
+              <p>Tap the orb and start talking, or drop an audio or video file anywhere on this page.</p>
+              <div class="empty-formats" aria-hidden="true"><span>TXT</span><span>Markdown</span><span>SRT</span><span>VTT</span><span>JSON</span></div>
+            </div>
+            <div class="transcript-live" id="transcript" contenteditable="false" spellcheck="false" aria-label="Transcript"></div>
+          </div>
+          <div class="drop-veil" aria-hidden="true">
+            <div class="drop-veil-inner">
+              <span class="drop-icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+              <strong>Let it go.</strong>
+              <span>I’ll listen and write it down.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-row" id="playerRow" hidden>
+          <button class="player-btn" id="playerBtn" type="button" aria-label="Play recording"><svg class="ic ic-play"><use href="#i-play"/></svg><svg class="ic ic-pause"><use href="#i-pause"/></svg></button>
+          <div class="player-main">
+            <div class="player-meta"><span id="playerTitle">Recording</span><span id="playerTime">0:00 / 0:00</span></div>
+            <div class="player-track" id="playerTrack" role="slider" aria-label="Audio position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><span id="playerFill"></span><i id="playerKnob"></i></div>
+          </div>
+          <span class="player-tip" id="playerTip">Click a word to jump there</span>
+          <audio id="player" preload="metadata"></audio>
+        </div>
+
+        <footer class="transcript-foot">
+          <div class="stats" aria-live="off">
+            <div class="stat"><span class="stat-num" id="statWords">0</span><span class="stat-label">words</span></div>
+            <div class="stat"><span class="stat-num" id="statChars">0</span><span class="stat-label">characters</span></div>
+            <div class="stat"><span class="stat-num" id="statRead">0s</span><span class="stat-label">read time</span></div>
+          </div>
+          <div class="foot-status" id="footStatus">
+            <span class="foot-spark"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+            <span id="footStatusText">Ready when you are.</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <p>Built on <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">tinyasr</a> — a tiny on-device speech engine. Your voice stays yours.</p>
+      <p class="site-foot-right"><span class="mini-mark"></span>Lingolex <span class="dot-sep">·</span> 75+ languages <span class="dot-sep">·</span> 0 bytes uploaded</p>
+    </footer>
+  </div>
+
+  <!-- ─────────────── Language dialog ─────────────── -->
+  <div class="modal-layer" id="langModal" hidden>
+    <div class="modal-backdrop" data-close="langModal"></div>
+    <section class="modal lang-modal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Language</p>
+          <h2 id="langModalTitle">Who’s speaking?</h2>
+        </div>
+        <button class="icon-btn icon-btn-plain modal-close" type="button" data-close="langModal" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="lang-modal-tools">
+        <label class="search-box">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="search" id="langSearch" placeholder="Search 75+ languages — try “Japanese”, “日本語”, “de”…" autocomplete="off">
+          <kbd>Esc</kbd>
+        </label>
+      </div>
+      <div class="lang-auto-card" id="autoLangCard" role="button" tabindex="0" aria-pressed="true">
+        <span class="lang-auto-icon"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+        <span class="lang-auto-copy">
+          <strong>Auto-detect <span class="grad-text">while you speak</span></strong>
+          <small>Not sure what language it is? Start talking — I’ll listen for clues, pick the language, and keep up if you switch.</small>
+        </span>
+        <span class="choice-tick"><svg class="ic"><use href="#i-check"/></svg></span>
+      </div>
+      <div class="lang-list" id="langList" role="listbox" aria-label="Languages"></div>
+      <footer class="lang-modal-foot">
+        <span id="langCount">38 language packs · 100 voices</span>
+        <span class="lang-modal-tip">Tip: pick any variant inside a pack — auto-detect remembers it.</span>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ─────────────── History drawer ─────────────── -->
+  <div class="modal-layer drawer-layer" id="historyModal" hidden>
+    <div class="modal-backdrop" data-close="historyModal"></div>
+    <aside class="modal drawer" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Library</p>
+          <h2 id="historyTitle">Recent transcripts</h2>
+        </div>
+        <button class="icon-btn icon-btn-plain modal-close" type="button" data-close="historyModal" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+      </header>
+      <p class="drawer-note">Saved privately in this browser. Up to 24 transcripts live here — nothing is uploaded.</p>
+      <div class="history-list" id="historyList"></div>
+    </aside>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="sr-only" id="srAnnounce" aria-live="assertive"></div>
+
+  <!-- ─────────────── tinyasr engine worker sources (shared with WASM as in upstream) ─────────────── -->
+  <script id="threads-src" type="text/plain">
+let MEM, H = 0, ctl, runTask;
+const mem = () => new Uint8Array(MEM.buffer);
+function str(p) { if (!p) return null; const m = mem(); let e = p; while (m[e]) e++; return new TextDecoder().decode(m.slice(p, e)); }
+const SPIN = 2000;
+function parallel_for(n, task, ctx) {
+  ctl[1] = n; ctl[4] = task; ctl[5] = ctx; Atomics.store(ctl, 2, 0); Atomics.store(ctl, 3, 0);
+  Atomics.add(ctl, 0, 1); Atomics.notify(ctl, 0);
+  for (;;) { const i = Atomics.add(ctl, 2, 1); if (i >= n) break; runTask(task, ctx, i); }
+  for (let k = 0, done; (done = Atomics.load(ctl, 3)) < H; k++) if (k > SPIN) Atomics.wait(ctl, 3, done, 1);
+}
+async function instantiate(m, name) {
+  const now = () => performance.now() / 1000;
+  if (m.mt && m.threads > 1 && self.crossOriginIsolated && typeof SharedArrayBuffer === "function") {
+    const helpers = [];
+    let src, timeout;
+    try {
+      MEM = new WebAssembly.Memory({ initial: 1024, maximum: 16384, shared: true });
+      ctl = new Int32Array(new SharedArrayBuffer(64));
+      const mod = new WebAssembly.Module(m.mt);
+      const ex = new WebAssembly.Instance(mod, { env: { memory: MEM, now, parallel_for } }).exports;
+      runTask = ex[name + "_web_task"];
+      if (!runTask) throw new Error("not a threaded build");
+      const STACK = 1 << 20, alloc = ex[name + "_alloc"];
+      src = URL.createObjectURL(new Blob([m.helper], { type: "text/javascript" }));
+      await new Promise((resolve, reject) => {
+        let up = 0;
+        timeout = setTimeout(() => reject(new Error("helper startup timed out")), 10000);
+        for (let k = 1; k < m.threads; k++) {
+          const w = new Worker(src);
+          helpers.push(w);
+          w.onerror = w.onmessageerror = e => { e.preventDefault(); reject(e); };
+          w.onmessage = () => { if (++up === m.threads - 1) resolve(); };
+          w.postMessage({ mod, name, memory: MEM, ctl, top: alloc(STACK) + STACK, tls: alloc(ex.__tls_size.value), spin: SPIN });
+        }
+      });
+      H = helpers.length;
+      for (const w of helpers) w.onerror = w.onmessageerror = w.onmessage = null;
+      return ex;
+    } catch (err) {
+      helpers.forEach(w => w.terminate());
+      runTask = null;
+      console.warn(name + ": using one thread", err);
+    } finally {
+      clearTimeout(timeout);
+      if (src) URL.revokeObjectURL(src);
+    }
+  }
+  const ex = new WebAssembly.Instance(new WebAssembly.Module(m.wasm), { env: { now } }).exports;
+  MEM = ex.memory;
+  return ex;
+}
+  </script>
+
+  <script id="worker-src" type="text/plain">
+let x = null;
+const models = {};
+const BEAM = 1;
+let S = 0, M = 0;
+function put(b) { const p = x.tinyasr_alloc(b.length); mem().set(b, p); return [p, b.length]; }
+function cstr(s) { return put(new TextEncoder().encode(s + "\0")); }
+function free([p, n]) { x.tinyasr_dealloc(p, n); }
+function withPcm(a, f) {
+  const p = x.tinyasr_alloc(a.length * 4);
+  new Float32Array(MEM.buffer, p, a.length).set(a);
+  try { return f(p); } finally { x.tinyasr_dealloc(p, a.length * 4); }
+}
+let vad = null, para = null;
+function load(file, buf) {
+  if (models[file]) return;
+  const a = put(new Uint8Array(buf)), v = put(vad), err = x.tinyasr_alloc(256);
+  const m = x.tinyasr_load(a[0], a[1], v[0], v[1], err, 256);
+  free(a); free(v);
+  const e = str(err); x.tinyasr_dealloc(err, 256);
+  if (!m) throw new Error(e || "could not load " + file);
+  if (para) {
+    const pb = put(para), pe = x.tinyasr_alloc(256);
+    x.tinyasr_set_para(m, pb[0], pb[1], pe, 256);
+    free(pb); x.tinyasr_dealloc(pe, 256);
+  }
+  if (H) x.tinyasr_set_parallel_for(m, x.tinyasr_web_parallel_for(), 0, H + 1);
+  models[file] = m;
+}
+function create(make, lang) {
+  const l = cstr(lang || ""), err = x.tinyasr_alloc(512);
+  mem()[err] = 0;
+  const p = make(l[0], err, 512), e = str(err);
+  free(l); x.tinyasr_dealloc(err, 512);
+  if (!p) throw new Error(e || "could not start recognition");
+  return p;
+}
+const newSession = lang => create((l, err, n) => x.tinyasr_session_new(M, l, x.tinyasr_clock(), BEAM, 0, err, n), lang);
+function stop() {
+  if (!S) return;
+  postMessage({ type: "events", ev: JSON.parse(str(x.tinyasr_session_finish(S))) });
+  x.tinyasr_session_free(S); S = 0;
+}
+onmessage = async ev => {
+  const m = ev.data;
+  try {
+    if (m.type === "init") {
+      vad = new Uint8Array(m.vad);
+      para = m.para ? new Uint8Array(m.para) : null;
+      x = await instantiate(m, "tinyasr");
+      postMessage({ type: "ready", threads: H + 1 });
+    } else if (m.type === "model") {
+      const t = performance.now();
+      load(m.file, m.buf);
+      postMessage({ type: "loaded", file: m.file, ms: performance.now() - t });
+    } else if (m.type === "start") {
+      stop();
+      M = models[m.file];
+      S = newSession(m.lang);
+    } else if (m.type === "replay") {
+      if (S) { x.tinyasr_session_free(S); S = 0; }
+      M = models[m.file];
+      S = newSession(m.lang);
+      const ev = [];
+      for (const c of m.chunks) ev.push(...JSON.parse(str(withPcm(c, p => x.tinyasr_session_push(S, p, c.length)))));
+      postMessage({ type: "events", reset: true, ev });
+      if (m.finish) { stop(); postMessage({ type: "finished" }); }
+    } else if (m.type === "audio") {
+      if (S) postMessage({ type: "events", ev: JSON.parse(str(withPcm(m.x, p => x.tinyasr_session_push(S, p, m.x.length)))) });
+    } else if (m.type === "stop") {
+      stop(); postMessage({ type: "stopped" });
+    } else if (m.type === "file") {
+      stop();
+      const t = performance.now();
+      const totalSec = m.x.length / 16000;
+      const f = create((l, err, n) => x.tinyasr_file_new(models[m.file], l, BEAM, err, n), m.lang);
+      const drain = () => {
+        for (let r; (r = x.tinyasr_file_next(f));) {
+          postMessage({ type: "events", ev: [{ type: "commit", words: JSON.parse(str(r)) }] });
+          postMessage({ type: "progress", done: totalSec > 0 ? Math.min(1, x.tinyasr_file_position(f) / totalSec) : 1, lang: str(x.tinyasr_file_lang(f)) });
+        }
+      };
+      for (let off = 0; off < m.x.length; off += 80000) {
+        const ch = m.x.subarray(off, Math.min(off + 80000, m.x.length));
+        withPcm(ch, p => x.tinyasr_file_push(f, p, ch.length));
+        drain();
+      }
+      x.tinyasr_file_finish(f);
+      drain();
+      const lang = str(x.tinyasr_file_lang(f));
+      x.tinyasr_file_free(f);
+      postMessage({ type: "filedone", rtf: (performance.now() - t) / 1000 / totalSec, lang });
+    }
+  } catch (err) { postMessage({ type: "error", text: String(err && err.stack || err) }); }
+};
+  </script>
+
+  <script id="helper-src" type="text/plain">
+onmessage = ev => {
+  const w = ev.data;
+  const e = new WebAssembly.Instance(w.mod, { env: { memory: w.memory, now: () => performance.now() / 1000, parallel_for: () => { throw new Error("nested parallel step"); } } }).exports;
+  e.__stack_pointer.value = w.top; e.__wasm_init_tls(w.tls);
+  postMessage("up");
+  const ctl = w.ctl, runTask = e[w.name + "_web_task"]; let seen = 0;
+  for (;;) {
+    for (let k = 0; Atomics.load(ctl, 0) === seen; k++) if (k > w.spin) Atomics.wait(ctl, 0, seen);
+    seen = Atomics.load(ctl, 0);
+    const n = ctl[1], task = ctl[4], ctx = ctl[5];
+    for (;;) { const i = Atomics.add(ctl, 2, 1); if (i >= n) break; runTask(task, ctx, i); }
+    Atomics.add(ctl, 3, 1); Atomics.notify(ctl, 3);
+  }
+};
+  </script>
+
+  <script id="lid-src" type="text/plain">
+let ex, h, n;
+onmessage = async ev => {
+  const m = ev.data;
+  try {
+    if (m.type === "init") {
+      ex = await instantiate(m, "tinyasr");
+      const b = new Uint8Array(m.model), p = ex.tinylid_alloc(b.length);
+      mem().set(b, p);
+      h = ex.tinylid_load(p, b.length); ex.tinylid_dealloc(p, b.length);
+      if (!h) throw new Error("could not load the language detector");
+      if (H) ex.tinylid_set_parallel_for(h, ex.tinyasr_web_parallel_for(), 0, H + 1);
+      n = ex.tinylid_num_languages(h);
+      const langs = [];
+      for (let i = 0; i < n; i++) langs.push(str(ex.tinylid_language(h, i)));
+      postMessage({ type: "ready", langs, threads: H + 1 });
+    } else if (m.type === "predict") {
+      const a = ex.tinylid_alloc(m.x.length * 4), o = ex.tinylid_alloc(n * 4);
+      new Float32Array(MEM.buffer, a, m.x.length).set(m.x);
+      const predict = H ? ex.tinylid_predict_parallel : ex.tinylid_predict;
+      const rc = predict(h, a, m.x.length, 16000, 0, o);
+      const probs = new Float32Array(MEM.buffer, o, n).slice();
+      ex.tinylid_dealloc(a, m.x.length * 4); ex.tinylid_dealloc(o, n * 4);
+      postMessage({ type: "probs", id: m.id, probs: rc === 0 ? probs : null });
+    }
+  } catch (err) { postMessage({ type: "error", text: String(err && err.stack || err) }); }
+};
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>
