@@ -28,7 +28,7 @@ It ships in two forms built from the same codebase:
 | **Engine** | tinyasr compiled to WebAssembly, running in browser threads | tinyasr compiled as a native static library, running on CPU cores |
 | **Languages** | 38 model packs · 100 language variants · 75 languages detected automatically | 7 packs bundled · 26 voices · 13 languages detected automatically |
 | **Models** | Downloaded on demand from Hugging Face, then cached for offline use | Bundled inside the app (~236 MB) — zero network access |
-| **Install** | Nothing to install — it is also a PWA | Drag to Applications and open |
+| **Install** | Nothing to install — on iPhone/iPad: open in Safari → **Add to Home Screen** (see [below](#use-on-iphone-or-ipad--no-app-needed)); also a PWA | Drag to Applications and open |
 
 ## Highlights
 
@@ -71,6 +71,20 @@ The web app is a static site in [`web/`](web/) with no build step. GitHub Pages 
 - **Models:** small base files (`tinylid`, `silero_vad`, `tinypar`) ship with the site. The 38 language packs are fetched on first use from [TelegramMessenger/TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) and kept in Cache Storage, so a pack you have used keeps working offline. Pass `?models=<base-url>` (or set `window.LINGOLEX_MODEL_BASE`) to serve packs from your own host.
 - **Language coverage:** 38 packs, 100 language variants, 75 languages for auto-detection — including all ten of English, Persian, Spanish, French, Turkish, Russian, Chinese, Arabic, Azerbaijani and German.
 - **Export:** TXT, Markdown, SRT, VTT, JSON — plus copy to clipboard and an installable PWA manifest.
+- **iPhone & iPad:** nothing to install — open the live site in Safari, choose **Add to Home Screen**, and it launches full-screen like an app (steps [below](#use-on-iphone-or-ipad--no-app-needed)).
+
+### Use on iPhone or iPad — no app needed
+
+Lingolex runs entirely in Safari, so iPhone and iPad users can use it like an app without installing anything from the App Store:
+
+1. **Open <https://alexjmoore83-spec.github.io/lingolex/> in Safari** — not the in-app browser inside Instagram, WhatsApp, Facebook or Telegram (those can't run the engine; tap "Open in Safari" first).
+2. **Tap Share (□↑) → Add to Home Screen → Add.** Lingolex gets its own icon and opens full-screen like a native app (the site ships a standalone web-app manifest and a 180 px Home Screen icon).
+3. **Tap the orb, allow the microphone and speak.** The language is detected automatically, or pick one by hand.
+4. **Tap the orb again to stop, then Save transcript** as TXT, Markdown, SRT, VTT or JSON, or copy it.
+
+**Privacy on iPhone:** audio is processed on the device inside the browser tab and never leaves it; recordings, transcripts and history stay in Safari on that iPhone — not on GitHub and not on any server. History lives in the browser profile, so on a shared phone clear it from the Library when you are done.
+
+**Good to know:** the first visit and the first use of each language download a small pack (~30–38 MB, cached for offline use afterwards); a recent iPhone with iOS 16 or later is recommended. On iPad the same steps work from Safari's Share menu.
 
 Run it locally with any static server, for example:
 
